@@ -932,3 +932,7 @@ POSTS = [
     },
 },
 ]
+
+# December 2026 service articles live in their own file.
+from blog_posts_2026_12 import NEW_POSTS as _NEW_POSTS
+POSTS += _NEW_POSTS

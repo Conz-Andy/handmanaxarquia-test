@@ -508,6 +508,7 @@ def render_post(lang, ui, p):
   </article>
   {aside_card(lang, ui, u, None)}
 </div></section>
+{faq_section(ui, c.get("faqs"))}
 <section class="alt"><div class="container">
   <div class="sec-head"><div class="kicker">{ui["nav_blog"]}</div><h2>{ui["blog_more"]}</h2></div>
   <div class="grid c3">{more}</div>
@@ -522,6 +523,9 @@ def render_post(lang, ui, p):
                 "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
                 "author": {"@type": "Person", "name": AUTHOR, "jobTitle": "Builder", "worksFor": {"@id": BASE_URL + "/#business"}},
                 "publisher": {"@id": BASE_URL + "/#business"}}]
+    if c.get("faqs"):
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage",
+                        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faqs"]]})
     html = head(lang, c["meta_title"], c["desc"], url, alt, schemas, og_image=src, og_type="article") \
         + header(lang, ui, "blog", post_url("en", p), post_url("sv", p)) + body + footer(lang, ui)
     return write_page(url, html)
